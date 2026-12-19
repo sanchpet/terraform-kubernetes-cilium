@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/sanchpet/terraform-kubernetes-cilium/compare/v0.2.0...v0.2.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* roll Cilium pods when extra_values change ([#8](https://github.com/sanchpet/terraform-kubernetes-cilium/issues/8)) ([3b11757](https://github.com/sanchpet/terraform-kubernetes-cilium/commit/3b1175739729cf37d60a7159fff5f69d11e14be8))
+
 ## [0.2.0](https://github.com/sanchpet/terraform-kubernetes-cilium/compare/v0.1.0...v0.2.0) (2026-11-14)
 
 
