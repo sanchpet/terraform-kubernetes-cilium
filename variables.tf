@@ -111,7 +111,7 @@ variable "gateway_api_version" {
 }
 
 variable "extra_values" {
-  description = "Extra Cilium Helm values as a raw YAML string, deep-merged last (escape hatch)."
+  description = "Extra Cilium Helm values as a raw YAML string, deep-merged last (escape hatch). Part of the config hash, so a change here rolls the agent and operator like any other value."
   type        = string
   default     = ""
 }

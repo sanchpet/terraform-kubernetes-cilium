@@ -211,7 +211,13 @@ locals {
   # template on every config change, so helm restarts the pods and they re-read the config.
   # Kept inside Cilium's Terraform-owned lifecycle — not delegated to a GitOps-layer reloader,
   # which would invert the layering (a platform app restarting the foundation).
-  cilium_config_hash = sha256(jsonencode(local.cilium_values_base))
+  # extra_values joins the hash only when set, so consumers without it keep their hash and do not
+  # roll on upgrade.
+  cilium_config_hash = sha256(
+    var.extra_values == ""
+    ? jsonencode(local.cilium_values_base)
+    : "${jsonencode(local.cilium_values_base)}\n${var.extra_values}"
+  )
 
   cilium_values = merge(local.cilium_values_base, {
     podAnnotations = {
